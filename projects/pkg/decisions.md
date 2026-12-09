@@ -1,0 +1,14 @@
+# pkg / decisions (settled ones moved to history/pkg.md)
+- Claude-only consumer — tokens over human readability; rejected: Obsidian dual-use
+- Project knowledge only — user KB is a separate future project
+- One file per project, split at 2KB — one read per session
+- Root autoloaded — rules must be visible to be followed; rejected: on-demand pointer
+- Map off autoload (projects/_index.md); lookup by cwd folder name — root cost flat as projects grow; rejected: no Map (needed for "what exists")
+- English bodies — fewer tokens; replies to user stay Korean
+- Sync: commit locally on write; pull/push only on user's word; pkg-sync band shows latest/legacy so user decides when (2026-12-02)
+- State edit = last plan step of the turn; overwrite keeps file pointers; session IDs not "this one"; univ/_index names memory paths — a course review session batched 4 updates until "push", lost file pointers, and tried an old path (2026-12-03)
+- Resumed old session → re-read PKG + changed files first — a course session reopened after 2 weeks answered from stale context despite reading PKG; rejected: blanket "PKG beats session" (would override facts the user just said, and PKG is a lossy summary) (2026-12-04)
+- pkg-fresh hook: inject PKG file header when it changed since the session last saw it — old sessions used a pre-split path and stale auto-memory despite the resumed-session rule; rules alone lost; rejected: SessionStart hook (unclear it fires when the app resumes an idle session) (2026-12-06)
+- Migrated auto-memory facts → ~/.claude/memory-archive/ (not deleted); prefs stay — gotcha: folders with non-ASCII names can share one auto-memory dir (chars → dashes) (2026-12-06)
+- Rules: course schedule change → fix univ/_index line in same edit (header of univ/_index, read every time); blocked user wish → `deferred:` decision; pre-commit warns on files > 2KB (2026-12-06)
+- pkg-fresh Stop step marks the file seen at turn end — one session edited its PKG file almost every turn, so 22/37 prompts re-injected ~2.8KB of its own edits (~60KB); now only edits made outside the session's turn are injected (2026-12-07)

@@ -1,0 +1,17 @@
+#!/bin/sh
+# history/ is append-only: reject staged deletions, renames, or changed/removed lines.
+bad=$(git diff --cached --name-status -- history/ | grep -v '^[AM]	')
+if [ -n "$bad" ]; then
+  echo "pre-commit: history/ is append-only (no delete/rename):" >&2; echo "$bad" >&2; exit 1
+fi
+removed=$(git diff --cached -U0 --no-color -- history/ | grep '^-' | grep -v '^---')
+if [ -n "$removed" ]; then
+  echo "pre-commit: history/ is append-only; these lines were changed or removed:" >&2
+  echo "$removed" >&2; exit 1
+fi
+
+# Warn (don't block) on memory files over 2KB: the split trigger in projects/_template.md.
+big=$(git diff --cached --name-only --diff-filter=AM -- projects/ univ/ | while read -r f; do
+  case "${f##*/}" in _*) continue;; esac; [ -f "$f" ] && [ "$(wc -c < "$f")" -gt 2048 ] && echo "  $f ($(wc -c < "$f") B)"; done)
+[ -n "$big" ] && { echo "pre-commit: over 2KB, split by topic (see projects/_template.md Size):" >&2; echo "$big" >&2; }
+exit 0

@@ -1,0 +1,14 @@
+{
+  "name": "pkg-sync",
+  "version": "0.2.0",
+  "description": "Shows whether the local PKG repo is latest or legacy vs origin/main",
+  "types": "./types/index.d.ts",
+  "userConfig": {
+    "repoPath": {
+      "type": "string",
+      "title": "PKG repo path",
+      "description": "Absolute path of the local Personal-KnowledgeGraph clone on this machine",
+      "default": ""
+    }
+  }
+}

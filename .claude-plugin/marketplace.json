@@ -1,0 +1,5 @@
+{
+  "name": "pkg",
+  "owner": { "name": "MyPremise" },
+  "plugins": [{ "name": "pkg-sync", "source": "./tools/pkg-sync", "description": "PKG latest/legacy indicator" }]
+}
