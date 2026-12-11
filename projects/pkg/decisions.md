@@ -12,3 +12,4 @@
 - Migrated auto-memory facts → ~/.claude/memory-archive/ (not deleted); prefs stay — gotcha: folders with non-ASCII names can share one auto-memory dir (chars → dashes) (2026-12-06)
 - Rules: course schedule change → fix univ/_index line in same edit (header of univ/_index, read every time); blocked user wish → `deferred:` decision; pre-commit warns on files > 2KB (2026-12-06)
 - pkg-fresh Stop step marks the file seen at turn end — one session edited its PKG file almost every turn, so 22/37 prompts re-injected ~2.8KB of its own edits (~60KB); now only edits made outside the session's turn are injected (2026-12-07)
+- Group lines replace the hard-coded univ/ module: Map `[group]` line → <name>/_index.md item lines; Map header gives the repo base (pkg-fresh reads it) — why: univ/ was a personal category baked into INDEX + pkg-fresh (2026-12-11)

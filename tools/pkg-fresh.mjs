@@ -10,8 +10,7 @@ import os from 'node:os'
 import path from 'node:path'
 
 const PKG = path.dirname(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')))
-// Repo paths in the Maps are relative to this. Set PKG_BASE (e.g. ~/code); default: home dir.
-const BASE = process.env.PKG_BASE || os.homedir()
+const MAP = path.join(PKG, 'projects', '_index.md')
 const STATE_DIR = path.join(os.homedir(), '.claude', 'pkg-fresh')
 const MAX = 1800
 
@@ -24,30 +23,37 @@ function longest(cwd, entries) {
   return best
 }
 
+// Map header "# Map (... repo rel. to ~/code)" says what repo paths are relative to.
+function base(map) {
+  const m = /rel\. to ([^)\s]+)/.exec(map.split('\n')[0])
+  const b = m ? m[1] : process.env.PKG_BASE || '~'
+  return b.replace(/^~(?=$|[\/])/, os.homedir())
+}
+
 // Returns the PKG memory file for cwd (absolute), or null.
+// Map lines: "- bazehop [active] Code/bazehop — ..." (project) or
+// "- univ [group] Univ — ..." (group: <name>/_index.md has item lines
+// "- label — memory file (rel. to <name>/) — folder (rel. to base) — ...").
 function resolve(cwd) {
-  const univ = norm(path.join(BASE, 'Univ'))
-  if (under(cwd, univ)) {
-    // "- OS (...) — 26-2/os/index.md — Univ/26-2/os/ — ..."
-    const lines = fs.readFileSync(path.join(PKG, 'univ', '_index.md'), 'utf8').split('\n')
-    const entries = []
-    for (const l of lines) {
-      const f = l.split(' — ')
-      if (!l.startsWith('- ') || f.length < 3) continue
-      entries.push({ dir: norm(path.join(BASE, f[2].trim())), file: path.join(PKG, 'univ', f[1].trim()) })
-    }
-    const hit = longest(cwd, entries)
-    return hit ? hit.file : path.join(PKG, 'univ', '_index.md')
-  }
-  // "- example [active] code/example — ..."
-  const lines = fs.readFileSync(path.join(PKG, 'projects', '_index.md'), 'utf8').split('\n')
+  const map = fs.readFileSync(MAP, 'utf8')
+  const BASE = base(map)
   const entries = []
-  for (const l of lines) {
-    const m = /^- (\S+) \[[^\]]*\] (\S+) —/.exec(l)
-    if (m) entries.push({ dir: norm(path.join(BASE, m[2])), name: m[1] })
+  for (const l of map.split('\n')) {
+    const m = /^- (\S+) \[([^\]]*)\] (\S+) —/.exec(l)
+    if (m) entries.push({ dir: norm(path.join(BASE, m[3])), name: m[1], group: m[2] === 'group' })
   }
   const hit = longest(cwd, entries)
   if (!hit) return null
+  if (hit.group) {
+    const index = path.join(PKG, hit.name, '_index.md')
+    const items = []
+    for (const l of fs.readFileSync(index, 'utf8').split('\n')) {
+      const f = l.split(' — ')
+      if (l.startsWith('- ') && f.length >= 3) items.push({ dir: norm(path.join(BASE, f[2].trim())), file: path.join(PKG, hit.name, f[1].trim()) })
+    }
+    const item = longest(cwd, items)
+    return item ? item.file : index
+  }
   const split = path.join(PKG, 'projects', hit.name, 'index.md')
   return fs.existsSync(split) ? split : path.join(PKG, 'projects', hit.name + '.md')
 }

@@ -11,7 +11,7 @@ if [ -n "$removed" ]; then
 fi
 
 # Warn (don't block) on memory files over 2KB: the split trigger in projects/_template.md.
-big=$(git diff --cached --name-only --diff-filter=AM -- projects/ univ/ | while read -r f; do
+big=$(git diff --cached --name-only --diff-filter=AM -- '*.md' ':!history/' ':!INDEX.md' ':!README.md' | while read -r f; do
   case "${f##*/}" in _*) continue;; esac; [ -f "$f" ] && [ "$(wc -c < "$f")" -gt 2048 ] && echo "  $f ($(wc -c < "$f") B)"; done)
 [ -n "$big" ] && { echo "pre-commit: over 2KB, split by topic (see projects/_template.md Size):" >&2; echo "$big" >&2; }
 exit 0
