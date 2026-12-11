@@ -31,7 +31,7 @@ function base(map) {
 }
 
 // Returns the PKG memory file for cwd (absolute), or null.
-// Map lines: "- bazehop [active] Code/bazehop — ..." (project) or
+// Map lines: "- example [active] code/example — ..." (project) or
 // "- univ [group] Univ — ..." (group: <name>/_index.md has item lines
 // "- label — memory file (rel. to <name>/) — folder (rel. to base) — ...").
 function resolve(cwd) {

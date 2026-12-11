@@ -85,3 +85,7 @@ Tested on one project with 5 questions, 3 runs each, graded blind
 - Cost: about 40% less per answer.
 
 This is a small sample. A re-test with new questions is planned after a month of real use.
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md). License: MIT.
