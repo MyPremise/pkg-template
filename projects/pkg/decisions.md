@@ -13,3 +13,4 @@
 - Rules: course schedule change → fix univ/_index line in same edit (header of univ/_index, read every time); blocked user wish → `deferred:` decision; pre-commit warns on files > 2KB (2026-12-06)
 - pkg-fresh Stop step marks the file seen at turn end — one session edited its PKG file almost every turn, so 22/37 prompts re-injected ~2.8KB of its own edits (~60KB); now only edits made outside the session's turn are injected (2026-12-07)
 - Group lines replace the hard-coded univ/ module: Map `[group]` line → <name>/_index.md item lines; Map header gives the repo base (pkg-fresh reads it) — why: univ/ was a personal category baked into INDEX + pkg-fresh (2026-12-11)
+- pkg-fresh: cut header → explicit "read the file" note; group item line with only past dates and no `done` → warning once per session — why: cut headers hid Files/Next with only "…"; finished items' lines kept going stale although a written rule existed; rejected: one more written rule (2026-12-21)
