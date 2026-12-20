@@ -54,7 +54,9 @@ Then `univ/_index.md` lists the items, one line each:
 
 Fields: label, memory file (relative to `univ/`), folder (relative to the Map base),
 then anything you like (a deadline here). Claude and pkg-fresh pick the line whose
-folder holds the current directory.
+folder holds the current directory. Dates are `MM-DD` or `YYYY-MM-DD`: when all of them
+have passed, pkg-fresh reminds the session once to update the line. Write `done` in the
+line when the item is finished.
 
 ## pkg-sync
 
