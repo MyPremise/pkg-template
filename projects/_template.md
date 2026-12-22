@@ -38,7 +38,9 @@ Rules (read when writing):
   sources → go through all of them, whole date range → collect decision candidates →
   write by topic. End index with `Coverage: <source>: full | partial (<what was skipped>)`;
   never report a partial migration as done.
-  Human-facing docs (PRD, specs, study notes, blog logs) stay in place → one pointer line.
+  Personal design notes, journals, drafts → move whole to docs/<name>/ (secret check first, images too; leave a junction/symlink
+  at the old path); projects/<name> keeps the one-line decision + why, plus a `Detail:` pointer.
+  Team or public docs (PRD, specs in a code repo) stay in place → one pointer line.
   User-preference memories: skip (future user KB). Then replace the project's
   "write to docs/" rule in its CLAUDE.md with a pointer to PKG.
 Copy everything below this comment.
