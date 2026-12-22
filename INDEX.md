@@ -3,6 +3,7 @@ Only what repo/git/live machine can't tell: why, intent, next, gotchas.
 Overrides per-project docs/ memory rules.
 
 - Read: projects/<cwd folder name, lowercase>.md (or, if split, projects/<name>/index.md → its Files list says which sub-file to read). Not found → projects/_index.md (Map): the line whose folder holds cwd; a [group] line → <name>/_index.md, then the file its item line for cwd names. Facts are dated; verify if stale.
+- docs/<name>/ (some projects) = full design notes and discussion record; a projects/ line is only a summary. Asked why, how exactly, or what was rejected → before answering, Grep docs/<name>/ and read only the matching part, even if the line seems to answer; never read it whole. Never say "not recorded" before that. Current state comes from projects/; on conflict projects/ wins.
 - Before answering a fact (date, deadline, number), re-read the PKG file even if this session wrote it; on conflict, check the source and fix PKG.
 - Resumed an old session (its last activity predates PKG dates or changed files)? Re-read PKG and the changed files before answering; old session context may be stale.
 - No PKG file but old docs/ memory or auto-memory exists: migrate it now, per projects/_template.md.

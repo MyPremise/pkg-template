@@ -80,19 +80,19 @@ local PKG is latest, behind origin (legacy), or has unpushed commits.
 
 ## Results so far
 
-Small tests on one real project, answers graded by Claude with the setup hidden (2026-12-22).
-Questions asked for past decisions, their reasons and details; 16 questions, 2 runs each.
+Small tests on one real project (2026-12-22). A separate agent wrote questions about past decisions, their
+reasons and details from the raw dialogue, without seeing the memory. 11 questions, 2 runs each, graded blind.
 
-| Setup | Score (of 64) | Cost per set |
+| Setup | Score (of 44) | Cost per set |
 |---|---|---|
-| Local `docs/` folder only | 50.25 | $3.22 |
-| PKG with that `docs/` folder available | 46 | $2.20 |
+| Local `docs/` folder only | 41.5 | $2.53 |
+| PKG with `docs/<name>/`, before the "Grep docs" rule | 34.75 | $1.74 |
+| PKG with `docs/<name>/` and the rule in `INDEX.md` | 40 | $2.50 |
 
-- PKG was about 30% cheaper but scored lower. The gap came from decisions recorded without their reason or detail.
-- On the 8 questions added after the first round the scores were about equal (27 vs 27.5 of 32).
-- PKG alone, without the docs, scored clearly lower: 15.75 vs 23.5 of 32 on 8 questions. This is why full notes are kept in `docs/<name>/`.
-- Limits: one project, few runs, so gaps of 1-3 points may be noise. 3 of the 16 questions were graded in the working session instead of by a separate grader.
-- An earlier test (2026-12-03, 5 questions) had PKG close to `docs/`; the larger test did not confirm that.
+- For questions about past reasons and details, PKG with the rule comes close to a plain `docs/` folder, at about the same cost. It is not cheaper there.
+- For 3 questions about current state and next steps, the rule did not add cost ($0.45 vs $0.46 for 6 runs), and `docs/` was not opened.
+- Filling in only the reasons an earlier test had missed did not clearly help on new questions.
+- Limits: one project, 2 runs, questions and grading by Claude; gaps of 1-3 points may be noise.
 
 ## Contributing
 
